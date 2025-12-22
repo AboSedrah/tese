@@ -229,7 +229,7 @@ class FrogFeastRenderer:
         self.screen.blit(title, title_rect)
 
         box_width = 350
-        box_height = 180
+        box_height = 210
         box_x = self.screen_width // 2 - box_width // 2
         box_y = self.screen_height // 2 - 30
 

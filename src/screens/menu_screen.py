@@ -16,6 +16,8 @@ import pygame
 # Local application imports
 from game.blinky_bird.bird import Bird
 from game.doomsday.enemy import Enemy
+from game.frog_feast.bug import Bug, BugState, BugType
+from game.frog_feast.frog import Frog
 from screens.base_screen import BaseScreen
 from utils.camera_manager import CameraManager
 from utils.constants import (
@@ -85,7 +87,7 @@ class MenuScreen(BaseScreen):
         button_width = 250
         button_height = 50  # Reduced height to fit more buttons
         button_spacing = 15  # Reduced spacing
-        start_y = SCREEN_HEIGHT // 2 - 130  # Adjusted start position
+        start_y = SCREEN_HEIGHT // 2 - 170  # Adjusted start position
         center_x = SCREEN_WIDTH // 2 - button_width // 2
 
         self.arcade_button = Button(center_x, start_y, button_width, button_height, "DOOMSDAY", self.button_font)
@@ -167,6 +169,9 @@ class MenuScreen(BaseScreen):
 
         # Blinky bird showcase
         self.init_blinky_bird_showcase()
+
+        # Frog feast showcase
+        self.init_frog_feast_showcase()
 
         self.logo = None
         self.load_logo()
@@ -279,6 +284,36 @@ class MenuScreen(BaseScreen):
         self.blinky_bird_blink_timer = 0
         self.blinky_bird_last_y = 300  # Track last Y position for flapping
 
+    def init_frog_feast_showcase(self):
+        """Initialize frog and bugs for showcase display"""
+        # Create a mini frog for showcase (left side of screen)
+        self.showcase_frog = Frog(240, 240)
+        self.showcase_frog.x = 180
+        self.showcase_frog.y = SCREEN_HEIGHT - 100
+        self.showcase_frog.body_width = 60
+        self.showcase_frog.body_height = 45
+
+        # Create showcase bugs above the demon (right-center area)
+        self.showcase_bugs = []
+        bug_types = [BugType.FLY, BugType.MOSQUITO, BugType.BEETLE, BugType.WASP, BugType.SPIDER]
+        base_x = int(SCREEN_WIDTH * 0.68)
+        bug_positions = [
+            (base_x - 30, 380),
+            (base_x + 30, 350),
+            (base_x - 50, 320),
+            (base_x + 50, 330),
+            (base_x, 260),  # Spider at the top center
+        ]
+
+        for bug_type, (bx, by) in zip(bug_types, bug_positions):
+            bug = Bug(bug_type, bx, by, 240, 240)
+            bug.x = bx
+            bug.y = by
+            bug.state = BugState.FORMATION
+            bug.alive = True
+            bug.animation_time = random.random() * math.pi * 2
+            self.showcase_bugs.append(bug)
+
     def load_logo(self):
         """Load the game logo image"""
         try:
@@ -317,6 +352,9 @@ class MenuScreen(BaseScreen):
 
         # Update blinky bird showcase
         self._update_blinky_bird_showcase(dt)
+
+        # Update frog feast showcase
+        self._update_frog_feast_showcase(dt)
 
         hovering_game_button = False
         hovering_capybara = False
@@ -363,6 +401,8 @@ class MenuScreen(BaseScreen):
         self._draw_capybara_showcase()
 
         self._draw_blinky_bird_showcase()
+
+        self._draw_frog_feast_showcase()
 
         overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
         overlay.set_alpha(40)  # Reduced from 100 to 40 for more vibrant enemies
@@ -566,6 +606,36 @@ class MenuScreen(BaseScreen):
     def _draw_blinky_bird_showcase(self):
         """Draw the animated blinky bird in showcase"""
         self.blinky_bird.draw(self.screen)
+
+    def _update_frog_feast_showcase(self, dt: float):
+        """Update frog and bugs animations for showcase"""
+        # Update frog animation
+        self.showcase_frog.animation_time += dt
+        self.showcase_frog.eye_blink_timer += dt
+
+        # Random blinking
+        if not self.showcase_frog.is_blinking and self.showcase_frog.eye_blink_timer > 3.0:
+            if random.random() < 0.02:
+                self.showcase_frog.is_blinking = True
+                self.showcase_frog.eye_blink_timer = 0
+        if self.showcase_frog.is_blinking and self.showcase_frog.eye_blink_timer > 0.15:
+            self.showcase_frog.is_blinking = False
+            self.showcase_frog.eye_blink_timer = 0
+
+        # Update bugs animation
+        for bug in self.showcase_bugs:
+            bug.animation_time += dt * 10
+            # Gentle hovering motion
+            bug.y = bug.formation_y + math.sin(bug.animation_time * 0.5 + bug.wobble_offset) * 5
+
+    def _draw_frog_feast_showcase(self):
+        """Draw the frog and bugs in showcase"""
+        # Draw bugs first (behind frog visually since they're higher up)
+        for bug in self.showcase_bugs:
+            bug.draw(self.screen)
+
+        # Draw frog
+        self.showcase_frog.draw(self.screen)
 
     def _update_pond_buddy(self, dt: float):
         """Update pond buddy animations and mood"""

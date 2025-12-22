@@ -314,6 +314,8 @@ class FrogFeastScreen(BaseScreen):
 
         # Start wave 1
         self.bug_manager.start_wave(1)
+        self.announced_wave_number = 1
+        self.health_restored_this_wave = False
         self.show_wave_announcement = True
         self.wave_announcement_timer = self.wave_announcement_duration
 

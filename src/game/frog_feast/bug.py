@@ -249,7 +249,7 @@ class Bug:
             self.state = BugState.FORMATION
             return
 
-        return_speed = self.speed * 0.4 if self.bug_type == BugType.SPIDER else self.speed
+        return_speed = self.speed * 1.5 if self.bug_type == BugType.SPIDER else self.speed
 
         self.x += (dx / dist) * return_speed * dt
         self.y += (dy / dist) * return_speed * dt
@@ -292,8 +292,6 @@ class Bug:
                 self.web_length = 0
                 self.web_active = False
                 self.state = BugState.RETURNING
-                self.velocity_x = 0
-                self.velocity_y = -self.speed * 0.5
 
     def get_web_hitbox(self) -> Optional[pygame.Rect]:
         """Get the hitbox for the spider's web attack"""

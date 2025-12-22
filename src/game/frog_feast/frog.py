@@ -150,8 +150,8 @@ class Frog:
             pygame.draw.circle(screen, self.mouth_color, (x, int(mouth_y)), 10)
             pygame.draw.circle(screen, (100, 50, 50), (x, int(mouth_y)), 10, 2)
         else:
-            mouth_rect = pygame.Rect(x - 15, int(mouth_y) - 5, 30, 15)
-            pygame.draw.arc(screen, self.pupil_color, mouth_rect, math.pi, 2 * math.pi, 2)
+            mouth_rect = pygame.Rect(x - 15, int(mouth_y) - 8, 30, 15)
+            pygame.draw.arc(screen, self.pupil_color, mouth_rect, math.pi, 2 * math.pi, 3)
 
     def _draw_legs(self, screen: pygame.Surface, x: int, y: float) -> None:
         """Draw the frog's legs"""

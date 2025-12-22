@@ -220,7 +220,7 @@ class BugManager:
 
                     return (bug, points)
                 else:
-                    # Hit but not killed (beetle)
+                    self.combo_timer = self.max_combo_time
                     return (bug, 10)
 
         return None
