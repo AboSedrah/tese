@@ -1,12 +1,14 @@
 """
 Point tracker for detecting index finger position.
-Used to control horizontal movement in Bug Blitz.
+Used to control horizontal movement in Frog Feast.
 """
 
+# Standard library imports
 import time
 from collections import deque
 from typing import Optional, Tuple
 
+# Third-party imports
 import cv2
 import mediapipe as mp
 import numpy as np
@@ -15,7 +17,7 @@ from .frame_preprocessor import FramePreprocessor
 
 
 class PointTracker:
-    """Tracks index finger position for controlling the frog in Bug Blitz"""
+    """Tracks index finger position for controlling the frog in Frog Feast"""
 
     def __init__(self, frame_width: int = 640, frame_height: int = 480):
         self.frame_width = frame_width
@@ -28,10 +30,7 @@ class PointTracker:
         # MediaPipe setup - low confidence for better tracking
         self.mp_hands = mp.solutions.hands
         self.hands = self.mp_hands.Hands(
-            min_detection_confidence=0.3,
-            min_tracking_confidence=0.3,
-            max_num_hands=1,
-            model_complexity=0
+            min_detection_confidence=0.3, min_tracking_confidence=0.3, max_num_hands=1, model_complexity=0
         )
         self.mp_drawing = mp.solutions.drawing_utils
         self.mp_drawing_styles = mp.solutions.drawing_styles
@@ -62,7 +61,9 @@ class PointTracker:
         self.preprocessing_ms: float = 0
         self.detection_ms: float = 0
 
-    def process_frame(self, frame: np.ndarray, show_preprocessing: bool = False) -> Tuple[np.ndarray, np.ndarray, Optional[object]]:
+    def process_frame(
+        self, frame: np.ndarray, show_preprocessing: bool = False
+    ) -> Tuple[np.ndarray, np.ndarray, Optional[object]]:
         """
         Process frame for hand detection.
 
@@ -145,9 +146,7 @@ class PointTracker:
 
             return False, None, self.smoothed_x
 
-        raw_x, index_y, self.using_fallback = self._get_best_x_position(
-            hand_landmarks, frame_height
-        )
+        raw_x, index_y, self.using_fallback = self._get_best_x_position(hand_landmarks, frame_height)
 
         index_tip = hand_landmarks.landmark[self.mp_hands.HandLandmark.INDEX_FINGER_TIP]
         index_x = int(index_tip.x * frame_width)
@@ -184,10 +183,7 @@ class PointTracker:
         else:
             effective_smoothing = self.smoothing_factor
 
-        self.smoothed_x = (
-            effective_smoothing * self.normalized_x +
-            (1 - effective_smoothing) * self.smoothed_x
-        )
+        self.smoothed_x = effective_smoothing * self.normalized_x + (1 - effective_smoothing) * self.smoothed_x
 
         self.hand_detected = True
         return True, self.index_tip_pos, self.smoothed_x
@@ -204,7 +200,7 @@ class PointTracker:
             hand_landmarks,
             self.mp_hands.HAND_CONNECTIONS,
             self.mp_drawing_styles.get_default_hand_landmarks_style(),
-            self.mp_drawing_styles.get_default_hand_connections_style()
+            self.mp_drawing_styles.get_default_hand_connections_style(),
         )
 
         if draw_crosshair:
@@ -229,8 +225,7 @@ class PointTracker:
         cv2.rectangle(overlay, (0, problem_zone_top), (w, h), (0, 100, 255), -1)
         cv2.addWeighted(overlay, 0.2, image, 0.8, 0, image)
         cv2.line(image, (0, problem_zone_top), (w, problem_zone_top), (0, 100, 255), 2)
-        cv2.putText(image, "PROBLEM ZONE", (10, problem_zone_top + 20),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 100, 255), 1)
+        cv2.putText(image, "PROBLEM ZONE", (10, problem_zone_top + 20), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 100, 255), 1)
 
         if hand_landmarks:
             self.draw_hand_landmarks(image, hand_landmarks)

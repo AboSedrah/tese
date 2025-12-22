@@ -1,18 +1,21 @@
 """
-Bug enemies for Bug Blitz.
+Bug enemies for Frog Feast.
 Different bug types with varying behaviors and point values.
 """
 
+# Standard library imports
 import math
 import random
 from enum import Enum
 from typing import Optional, Tuple
 
+# Third-party imports
 import pygame
 
 
 class BugType(Enum):
     """Types of bugs with different behaviors"""
+
     FLY = "fly"
     MOSQUITO = "mosquito"
     BEETLE = "beetle"
@@ -22,6 +25,7 @@ class BugType(Enum):
 
 class BugState(Enum):
     """Bug behavior states"""
+
     ENTERING = "entering"  # Flying into formation
     FORMATION = "formation"  # Hovering in formation
     DIVING = "diving"  # Dive-bombing the player
@@ -82,8 +86,7 @@ class Bug:
         },
     }
 
-    def __init__(self, bug_type: BugType, formation_x: float, formation_y: float,
-                 screen_width: int, screen_height: int):
+    def __init__(self, bug_type: BugType, formation_x: float, formation_y: float, screen_width: int, screen_height: int):
         self.bug_type = bug_type
         self.screen_width = screen_width
         self.screen_height = screen_height
@@ -255,12 +258,7 @@ class Bug:
         """Get hitbox for collision detection"""
         padding = 8
         hitbox_size = self.size + padding
-        return pygame.Rect(
-            self.x - hitbox_size // 2,
-            self.y - hitbox_size // 2,
-            hitbox_size,
-            hitbox_size
-        )
+        return pygame.Rect(self.x - hitbox_size // 2, self.y - hitbox_size // 2, hitbox_size, hitbox_size)
 
     def draw(self, screen: pygame.Surface) -> None:
         """Draw the bug"""
@@ -372,8 +370,7 @@ class Bug:
         body_y = y - size // 3
         for i in range(3):
             segment_color = self.color if i % 2 == 0 else (0, 0, 0)
-            pygame.draw.ellipse(screen, segment_color,
-                                (x - 5, body_y + i * 8, 10, 10))
+            pygame.draw.ellipse(screen, segment_color, (x - 5, body_y + i * 8, 10, 10))
 
         # Head
         pygame.draw.circle(screen, self.color, (x, body_y - 5), 6)
@@ -383,11 +380,15 @@ class Bug:
             pygame.draw.circle(screen, (0, 0, 0), (x + side * 3, body_y - 6), 2)
 
         # Stinger
-        pygame.draw.polygon(screen, (0, 0, 0), [
-            (x, y + size // 2),
-            (x - 3, y + size // 2 - 5),
-            (x + 3, y + size // 2 - 5),
-        ])
+        pygame.draw.polygon(
+            screen,
+            (0, 0, 0),
+            [
+                (x, y + size // 2),
+                (x - 3, y + size // 2 - 5),
+                (x + 3, y + size // 2 - 5),
+            ],
+        )
 
     def _draw_moth(self, screen: pygame.Surface, x: int, y: int) -> None:
         """Draw a large moth (boss)"""

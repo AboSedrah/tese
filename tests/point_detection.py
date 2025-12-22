@@ -1,6 +1,6 @@
 """
 Test script for detecting pointing gesture using MediaPipe Hands.
-Tracks the index finger tip position for controlling the frog in Bug Blitz.
+Tracks the index finger tip position for controlling the frog in Frog Feast.
 """
 
 import time
@@ -316,7 +316,7 @@ class PointDetector:
 
 def main():
     """Main function to run point detection test"""
-    print("Point Detection Test for Bug Blitz")
+    print("Point Detection Test for Frog Feast")
     print("===================================")
     print("This test tracks your index finger position for controlling the frog.")
     print("Point with your index finger and move left/right!")
@@ -384,7 +384,7 @@ def main():
             2
         )
 
-        cv2.imshow("Point Detection Test - Bug Blitz", display_frame)
+        cv2.imshow("Point Detection Test - Frog Feast", display_frame)
 
         key = cv2.waitKey(1) & 0xFF
         if key == ord("q"):

@@ -1,16 +1,19 @@
 """
-Tongue projectile for Bug Blitz.
+Tongue projectile for Frog Feast.
 The frog's tongue that extends upward to catch bugs.
 """
 
+# Standard library imports
 from enum import Enum
 from typing import Optional, Tuple
 
+# Third-party imports
 import pygame
 
 
 class TongueState(Enum):
     """States for the tongue"""
+
     READY = "ready"
     EXTENDING = "extending"
     HIT = "hit"
@@ -113,10 +116,7 @@ class Tongue:
             return None
 
         return pygame.Rect(
-            self.origin_x - self.tip_radius,
-            self.tip_y - self.tip_radius,
-            self.tip_radius * 2,
-            self.tip_radius * 2
+            self.origin_x - self.tip_radius, self.tip_y - self.tip_radius, self.tip_radius * 2, self.tip_radius * 2
         )
 
     def draw(self, screen: pygame.Surface) -> None:

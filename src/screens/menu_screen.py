@@ -25,10 +25,10 @@ from utils.constants import (
     CAMERA_Y,
     DEFAULT_CAMERA_ID,
     GAME_STATE_BLINKY_BIRD,
-    GAME_STATE_BUG_BLITZ,
     GAME_STATE_CAPYBARA_HUNT,
     GAME_STATE_CREDITS,
     GAME_STATE_DOOMSDAY,
+    GAME_STATE_FROG_FEAST,
     GAME_STATE_INSTRUCTIONS,
     GAME_STATE_PLAYING,
     GAME_STATE_SETTINGS,
@@ -108,12 +108,12 @@ class MenuScreen(BaseScreen):
             self.button_font,
         )
 
-        self.bug_blitz_button = Button(
+        self.frog_feast_button = Button(
             center_x,
             start_y + 4 * (button_height + button_spacing),
             button_width,
             button_height,
-            "BUG BLITZ",
+            "FROG FEAST",
             self.button_font,
         )
 
@@ -148,7 +148,7 @@ class MenuScreen(BaseScreen):
             self.play_button,
             self.capybara_button,
             self.blinky_bird_button,
-            self.bug_blitz_button,
+            self.frog_feast_button,
             self.instructions_button,
             self.settings_button,
             self.quit_button,
@@ -203,8 +203,8 @@ class MenuScreen(BaseScreen):
             result = GAME_STATE_CAPYBARA_HUNT
         elif button == self.blinky_bird_button:
             result = GAME_STATE_BLINKY_BIRD
-        elif button == self.bug_blitz_button:
-            result = GAME_STATE_BUG_BLITZ
+        elif button == self.frog_feast_button:
+            result = GAME_STATE_FROG_FEAST
         elif button == self.settings_button:
             result = GAME_STATE_SETTINGS
         elif button == self.instructions_button:
@@ -320,7 +320,13 @@ class MenuScreen(BaseScreen):
 
         hovering_game_button = False
         hovering_capybara = False
-        for button in [self.arcade_button, self.play_button, self.capybara_button, self.blinky_bird_button, self.bug_blitz_button]:
+        for button in [
+            self.arcade_button,
+            self.play_button,
+            self.capybara_button,
+            self.blinky_bird_button,
+            self.frog_feast_button,
+        ]:
             if button.finger_aimed:
                 hovering_game_button = True
                 if button == self.capybara_button:

@@ -83,6 +83,11 @@ class CreditsScreen(BaseScreen):
             {"type": "text", "text": 'Background Music: "Happy/melancholic synth + bells song" by 3xBlast', "color": WHITE},
             {"type": "text", "text": "Source: opengameart.org (adaptive layers pack)", "color": GRAY},
             {"type": "text", "text": "License: CC-BY 3.0", "color": GRAY},
+            {"type": "space", "height": 20},
+            {"type": "subheading", "text": "Frog Feast Music", "color": VAPORWAVE_PURPLE},
+            {"type": "text", "text": '"Apple Cider" by Zane Little Music', "color": WHITE},
+            {"type": "text", "text": "Source: opengameart.org/content/apple-cider-juiced", "color": GRAY},
+            {"type": "text", "text": "License: CC0 (Public Domain)", "color": GRAY},
             {"type": "space", "height": 40},
             # Technology Section
             {"type": "heading", "text": "OPEN SOURCE TECHNOLOGY", "color": UI_ACCENT},

@@ -1,12 +1,14 @@
 """
-Bug Manager for Bug Blitz.
+Bug Manager for Frog Feast.
 Handles spawning bugs in Galaga-style formations with increasing difficulty.
 """
 
+# Standard library imports
 import math
 import random
 from typing import List, Optional, Tuple
 
+# Third-party imports
 import pygame
 
 from .bug import Bug, BugState, BugType

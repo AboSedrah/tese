@@ -1,13 +1,14 @@
 """
-UI Manager for Bug Blitz.
+UI Manager for Frog Feast.
 Handles score display, lives, and other HUD elements.
 """
 
+# Third-party imports
 import pygame
 
 
-class BugBlitzUI:
-    """Manages HUD and UI elements for Bug Blitz"""
+class FrogFeastUI:
+    """Manages HUD and UI elements for Frog Feast"""
 
     def __init__(self, screen: pygame.Surface):
         self.screen = screen
@@ -25,8 +26,9 @@ class BugBlitzUI:
         self.wave_color = (100, 255, 100)
         self.life_color = (255, 100, 100)
 
-    def draw_hud(self, score: int, lives: int, wave: int, bugs_remaining: int,
-                 combo: int = 0, tongue_ready: bool = True) -> None:
+    def draw_hud(
+        self, score: int, lives: int, wave: int, bugs_remaining: int, combo: int = 0, tongue_ready: bool = True
+    ) -> None:
         """Draw the main HUD"""
         self._draw_score(score, 20, 20)
         self._draw_wave(wave, self.screen_width // 2, 20)
@@ -39,10 +41,7 @@ class BugBlitzUI:
 
     def _draw_controls(self) -> None:
         """Draw control instructions at the bottom of the screen"""
-        controls_text = self.font_small.render(
-            "Point to move frog | ESC: Menu | P: Pause | D: Debug",
-            True, (150, 150, 150)
-        )
+        controls_text = self.font_small.render("Point to move frog | ESC: Menu | P: Pause | D: Debug", True, (150, 150, 150))
         controls_rect = controls_text.get_rect(centerx=self.screen_width // 2, bottom=self.screen_height - 8)
         self.screen.blit(controls_text, controls_rect)
 
@@ -73,11 +72,9 @@ class BugBlitzUI:
 
             pygame.draw.circle(self.screen, color, (heart_x - 6, heart_y - 4), 8)
             pygame.draw.circle(self.screen, color, (heart_x + 6, heart_y - 4), 8)
-            pygame.draw.polygon(self.screen, color, [
-                (heart_x - 13, heart_y - 2),
-                (heart_x + 13, heart_y - 2),
-                (heart_x, heart_y + 12)
-            ])
+            pygame.draw.polygon(
+                self.screen, color, [(heart_x - 13, heart_y - 2), (heart_x + 13, heart_y - 2), (heart_x, heart_y + 12)]
+            )
 
     def _draw_bugs_remaining(self, bugs_remaining: int, x: int, y: int) -> None:
         """Draw the number of bugs remaining in this wave"""

@@ -1,5 +1,5 @@
 """
-Point detection modules for tracking finger position in Bug Blitz.
+Point detection modules for tracking finger position in Frog Feast.
 Uses index finger tip position to control horizontal movement.
 """
 

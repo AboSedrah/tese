@@ -12,10 +12,10 @@ import pygame
 
 # Local application imports
 from screens.blinky_bird_screen import BlinkyBirdScreen
-from screens.bug_blitz_screen import BugBlitzScreen
 from screens.capybara_hunt_screen import CapybaraHuntScreen
 from screens.credits_screen import CreditsScreen
 from screens.doomsday_screen import DoomsdayScreen
+from screens.frog_feast_screen import FrogFeastScreen
 from screens.instructions_screen import InstructionsScreen
 from screens.loading_screen import LoadingScreen
 from screens.menu_screen import MenuScreen
@@ -26,10 +26,10 @@ from utils.constants import (
     DEFAULT_CAMERA_ID,
     FPS,
     GAME_STATE_BLINKY_BIRD,
-    GAME_STATE_BUG_BLITZ,
     GAME_STATE_CAPYBARA_HUNT,
     GAME_STATE_CREDITS,
     GAME_STATE_DOOMSDAY,
+    GAME_STATE_FROG_FEAST,
     GAME_STATE_INSTRUCTIONS,
     GAME_STATE_LOADING,
     GAME_STATE_MENU,
@@ -111,8 +111,8 @@ class GameManager:
             print("Capybara Hunt screen initialized")
             self.screens[GAME_STATE_BLINKY_BIRD] = BlinkyBirdScreen(self.screen, self.camera_manager)
             print("Blinky Bird screen initialized")
-            self.screens[GAME_STATE_BUG_BLITZ] = BugBlitzScreen(self.screen, self.camera_manager)
-            print("Bug Blitz screen initialized")
+            self.screens[GAME_STATE_FROG_FEAST] = FrogFeastScreen(self.screen, self.camera_manager)
+            print("Frog Feast screen initialized")
             self.screens[GAME_STATE_SETTINGS] = SettingsScreen(self.screen, self.camera_manager)
             print("Settings screen initialized")
             self.screens[GAME_STATE_INSTRUCTIONS] = InstructionsScreen(self.screen, self.camera_manager)
@@ -177,8 +177,8 @@ class GameManager:
             if old_state == GAME_STATE_BLINKY_BIRD:
                 sound_manager.stop_ambient(fade_ms=500)  # Gentle fade
 
-            # When leaving Bug Blitz, stop its music
-            if old_state == GAME_STATE_BUG_BLITZ:
+            # When leaving Frog Feast, stop its music
+            if old_state == GAME_STATE_FROG_FEAST:
                 sound_manager.stop_ambient(fade_ms=500)  # Gentle fade
 
             # When entering menu, instructions, or basic game modes, start elevator music
@@ -201,6 +201,11 @@ class GameManager:
                 if sound_manager.current_ambient != "blinky_bird":
                     sound_manager.play_ambient("blinky_bird")
 
+            # When entering Frog Feast, play its special music
+            elif new_state == GAME_STATE_FROG_FEAST:
+                if sound_manager.current_ambient != "frog_feast":
+                    sound_manager.play_ambient("frog_feast")
+
             # When entering Doomsday, let the doomsday screen handle its own music
             elif new_state == GAME_STATE_DOOMSDAY:
                 pass  # Doomsday screen will manage its own stage-specific music
@@ -222,10 +227,10 @@ class GameManager:
                 blinky_bird_screen = self.screens[GAME_STATE_BLINKY_BIRD]
                 if hasattr(blinky_bird_screen, "reset_game"):
                     blinky_bird_screen.reset_game()
-            elif new_state == GAME_STATE_BUG_BLITZ:
-                bug_blitz_screen = self.screens[GAME_STATE_BUG_BLITZ]
-                if hasattr(bug_blitz_screen, "reset_game"):
-                    bug_blitz_screen.reset_game()
+            elif new_state == GAME_STATE_FROG_FEAST:
+                frog_feast_screen = self.screens[GAME_STATE_FROG_FEAST]
+                if hasattr(frog_feast_screen, "reset_game"):
+                    frog_feast_screen.reset_game()
         else:
             print(f"Unknown state: {new_state}")
 

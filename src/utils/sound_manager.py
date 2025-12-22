@@ -112,6 +112,8 @@ class SoundManager:
             "stage4_thunder": "stage4_thunder.wav",
             # Blinky Bird background music
             "blinky_bird": "Happy_Melancholic_Synth_Bells.ogg",
+            # Frog Feast background music
+            "frog_feast": "apple_cider_loop.ogg",
         }
 
         # Load each sound

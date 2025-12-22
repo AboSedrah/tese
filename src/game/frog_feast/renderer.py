@@ -1,17 +1,19 @@
 """
-Renderer for Bug Blitz.
+Renderer for Frog Feast.
 Handles drawing the game background, effects, and visual elements.
 """
 
+# Standard library imports
 import math
 import random
 from typing import Optional, Tuple
 
+# Third-party imports
 import pygame
 
 
-class BugBlitzRenderer:
-    """Handles all rendering for Bug Blitz"""
+class FrogFeastRenderer:
+    """Handles all rendering for Frog Feast"""
 
     def __init__(self, screen: pygame.Surface):
         self.screen = screen
@@ -40,26 +42,30 @@ class BugBlitzRenderer:
             size = random.randint(1, 3)
             brightness = random.randint(100, 255)
             twinkle_speed = random.uniform(1, 3)
-            self.stars.append({
-                "x": x,
-                "y": y,
-                "size": size,
-                "brightness": brightness,
-                "twinkle_speed": twinkle_speed,
-                "twinkle_offset": random.random() * math.pi * 2,
-            })
+            self.stars.append(
+                {
+                    "x": x,
+                    "y": y,
+                    "size": size,
+                    "brightness": brightness,
+                    "twinkle_speed": twinkle_speed,
+                    "twinkle_offset": random.random() * math.pi * 2,
+                }
+            )
 
     def _generate_fireflies(self) -> None:
         """Generate firefly positions for ambient effect"""
         for _ in range(15):
-            self.fireflies.append({
-                "x": random.randint(0, self.screen_width),
-                "y": random.randint(self.screen_height // 2, self.screen_height - 100),
-                "vx": random.uniform(-20, 20),
-                "vy": random.uniform(-10, 10),
-                "glow_offset": random.random() * math.pi * 2,
-                "size": random.randint(2, 4),
-            })
+            self.fireflies.append(
+                {
+                    "x": random.randint(0, self.screen_width),
+                    "y": random.randint(self.screen_height // 2, self.screen_height - 100),
+                    "vx": random.uniform(-20, 20),
+                    "vy": random.uniform(-10, 10),
+                    "glow_offset": random.random() * math.pi * 2,
+                    "size": random.randint(2, 4),
+                }
+            )
 
     def update(self, dt: float) -> None:
         """Update animated elements"""
@@ -157,8 +163,7 @@ class BugBlitzRenderer:
             if glow > 0.3:
                 glow_size = int(ff["size"] * 3 * glow)
                 glow_surface = pygame.Surface((glow_size * 2, glow_size * 2), pygame.SRCALPHA)
-                pygame.draw.circle(glow_surface, (200, 255, 100, int(50 * glow)),
-                                   (glow_size, glow_size), glow_size)
+                pygame.draw.circle(glow_surface, (200, 255, 100, int(50 * glow)), (glow_size, glow_size), glow_size)
                 self.screen.blit(glow_surface, (int(ff["x"]) - glow_size, int(ff["y"]) - glow_size))
                 pygame.draw.circle(self.screen, (255, 255, 150), (int(ff["x"]), int(ff["y"])), ff["size"])
 
@@ -174,10 +179,8 @@ class BugBlitzRenderer:
         for base_x, base_y in reed_positions:
             sway = math.sin(self.time * 1.5 + base_x * 0.1) * 5
             stem_top = base_y - 60
-            pygame.draw.line(self.screen, (40, 80, 40),
-                             (base_x, base_y), (base_x + sway, stem_top), 3)
-            pygame.draw.ellipse(self.screen, (80, 50, 30),
-                                (base_x + sway - 5, stem_top - 20, 10, 25))
+            pygame.draw.line(self.screen, (40, 80, 40), (base_x, base_y), (base_x + sway, stem_top), 3)
+            pygame.draw.ellipse(self.screen, (80, 50, 30), (base_x + sway - 5, stem_top - 20, 10, 25))
 
     def draw_wave_announcement(self, wave_number: int) -> None:
         """Draw wave number announcement"""

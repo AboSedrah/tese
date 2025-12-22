@@ -1,4 +1,4 @@
-# Bug Blitz 🐸
+# Frog Feast 🐸
 
 A Galaga-inspired arcade game where you control a hungry frog catching bugs with its tongue!
 

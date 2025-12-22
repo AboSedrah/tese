@@ -1,31 +1,27 @@
 """
-Bug Blitz game screen.
+Frog Feast game screen.
 A Galaga-style game where a frog catches bugs with its tongue.
 """
 
+# Standard library imports
+import random
 import time
 from typing import List, Optional, Tuple
 
+# Third-party imports
 import cv2
 import pygame
 
-from game.bug_blitz.bug_manager import BugManager
-from game.bug_blitz.frog import Frog
-from game.bug_blitz.renderer import BugBlitzRenderer
-from game.bug_blitz.tongue import Tongue, TongueState
-from game.bug_blitz.ui_manager import BugBlitzUI
+# Local application imports
 from game.cv.point_detection import PointTracker
+from game.frog_feast.bug_manager import BugManager
+from game.frog_feast.frog import Frog
+from game.frog_feast.renderer import FrogFeastRenderer
+from game.frog_feast.tongue import Tongue, TongueState
+from game.frog_feast.ui_manager import FrogFeastUI
 from screens.base_screen import BaseScreen
 from utils.camera_manager import CameraManager
-from utils.constants import (
-    CAMERA_HEIGHT,
-    CAMERA_WIDTH,
-    CAMERA_X,
-    CAMERA_Y,
-    GAME_STATE_MENU,
-    SCREEN_HEIGHT,
-    SCREEN_WIDTH,
-)
+from utils.constants import CAMERA_HEIGHT, CAMERA_WIDTH, CAMERA_X, CAMERA_Y, GAME_STATE_MENU, SCREEN_HEIGHT, SCREEN_WIDTH
 from utils.sound_manager import get_sound_manager
 
 
@@ -42,8 +38,8 @@ class PointsPopup:
         return time.time() - self.start_time
 
 
-class BugBlitzScreen(BaseScreen):
-    """Bug Blitz gameplay screen"""
+class FrogFeastScreen(BaseScreen):
+    """Frog Feast gameplay screen"""
 
     def __init__(self, screen: pygame.Surface, camera_manager: CameraManager):
         super().__init__(screen, camera_manager)
@@ -52,8 +48,8 @@ class BugBlitzScreen(BaseScreen):
         self.frog = Frog(SCREEN_WIDTH, SCREEN_HEIGHT)
         self.tongue = Tongue(SCREEN_HEIGHT)
         self.bug_manager = BugManager(SCREEN_WIDTH, SCREEN_HEIGHT)
-        self.renderer = BugBlitzRenderer(screen)
-        self.ui_manager = BugBlitzUI(screen)
+        self.renderer = FrogFeastRenderer(screen)
+        self.ui_manager = FrogFeastUI(screen)
 
         # Point tracking (uses our custom point detection instead of finger gun)
         self.point_tracker = PointTracker(640, 480)
@@ -191,18 +187,14 @@ class BugBlitzScreen(BaseScreen):
         h, w = frame.shape[:2]
 
         # Process with point tracker (only show preprocessing in debug mode)
-        display_frame, processed_frame, results = self.point_tracker.process_frame(
-            frame, show_preprocessing=self.debug_mode
-        )
+        display_frame, processed_frame, results = self.point_tracker.process_frame(frame, show_preprocessing=self.debug_mode)
 
         # Detect pointing
         hand_landmarks = None
         if results and results.multi_hand_landmarks:
             hand_landmarks = results.multi_hand_landmarks[0]
 
-        hand_detected, index_pos, normalized_x = self.point_tracker.detect_point(
-            hand_landmarks, w, h
-        )
+        hand_detected, index_pos, normalized_x = self.point_tracker.detect_point(hand_landmarks, w, h)
 
         if hand_detected:
             self.normalized_x = normalized_x
@@ -241,7 +233,6 @@ class BugBlitzScreen(BaseScreen):
         # Calculate screen shake offset
         shake_x, shake_y = 0, 0
         if self.screen_shake_time > 0:
-            import random
             shake_x = random.randint(-self.screen_shake_intensity, self.screen_shake_intensity)
             shake_y = random.randint(-self.screen_shake_intensity, self.screen_shake_intensity)
 
@@ -275,7 +266,7 @@ class BugBlitzScreen(BaseScreen):
             wave=self.bug_manager.current_wave,
             bugs_remaining=self.bug_manager.get_active_bug_count(),
             combo=self.bug_manager.current_combo,
-            tongue_ready=self.tongue.can_fire()
+            tongue_ready=self.tongue.can_fire(),
         )
 
         # Draw wave announcement
@@ -290,10 +281,7 @@ class BugBlitzScreen(BaseScreen):
         if self.game_over:
             time_remaining = max(0, self.game_over_delay - self.game_over_timer)
             self.renderer.draw_game_over(
-                self.score,
-                self.bug_manager.current_wave,
-                self.bug_manager.total_bugs_killed,
-                time_remaining
+                self.score, self.bug_manager.current_wave, self.bug_manager.total_bugs_killed, time_remaining
             )
 
         # Apply screen shake
@@ -310,13 +298,13 @@ class BugBlitzScreen(BaseScreen):
 
     def _draw_camera_feed(self) -> None:
         """Draw the camera feed with hand tracking overlay"""
-        if not hasattr(self, '_last_frame') or self._last_frame is None:
+        if not hasattr(self, "_last_frame") or self._last_frame is None:
             return
 
         frame = self._last_frame
 
         # Draw hand landmarks if detected
-        if hasattr(self, '_last_hand_landmarks') and self._last_hand_landmarks:
+        if hasattr(self, "_last_hand_landmarks") and self._last_hand_landmarks:
             frame = self.point_tracker.draw_hand_landmarks(frame, self._last_hand_landmarks)
 
         # Convert to pygame surface

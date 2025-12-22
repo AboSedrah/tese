@@ -1,11 +1,13 @@
 """
-Frog player character for Bug Blitz.
+Frog player character for Frog Feast.
 Sits at the bottom of the screen and shoots its tongue upward to catch bugs.
 """
 
+# Standard library imports
 import math
 from typing import Optional, Tuple
 
+# Third-party imports
 import pygame
 
 
@@ -76,12 +78,7 @@ class Frog:
 
     def get_hitbox(self) -> pygame.Rect:
         """Get hitbox for collision detection"""
-        return pygame.Rect(
-            self.x - self.body_width // 2,
-            self.y - self.body_height // 2,
-            self.body_width,
-            self.body_height
-        )
+        return pygame.Rect(self.x - self.body_width // 2, self.y - self.body_height // 2, self.body_width, self.body_height)
 
     def draw(self, screen: pygame.Surface) -> None:
         """Draw the frog"""
@@ -91,21 +88,13 @@ class Frog:
         self._draw_lily_pad(screen, x, y + 25)
 
         body_rect = pygame.Rect(
-            x - self.body_width // 2,
-            y - self.body_height // 2 + breath_offset,
-            self.body_width,
-            self.body_height
+            x - self.body_width // 2, y - self.body_height // 2 + breath_offset, self.body_width, self.body_height
         )
         pygame.draw.ellipse(screen, self.body_color, body_rect)
 
         belly_width = self.body_width - 20
         belly_height = self.body_height - 15
-        belly_rect = pygame.Rect(
-            x - belly_width // 2,
-            y - belly_height // 2 + 5 + breath_offset,
-            belly_width,
-            belly_height
-        )
+        belly_rect = pygame.Rect(x - belly_width // 2, y - belly_height // 2 + 5 + breath_offset, belly_width, belly_height)
         pygame.draw.ellipse(screen, self.belly_color, belly_rect)
 
         head_y = y - self.body_height // 2 - 5 + breath_offset
@@ -150,12 +139,7 @@ class Frog:
             pygame.draw.circle(screen, self.body_color, (int(eye_x), int(eye_y)), 12, 2)
 
             if self.is_blinking:
-                pygame.draw.line(
-                    screen, self.pupil_color,
-                    (int(eye_x - 8), int(eye_y)),
-                    (int(eye_x + 8), int(eye_y)),
-                    3
-                )
+                pygame.draw.line(screen, self.pupil_color, (int(eye_x - 8), int(eye_y)), (int(eye_x + 8), int(eye_y)), 3)
             else:
                 pygame.draw.circle(screen, self.pupil_color, (int(eye_x), int(eye_y)), 6)
                 pygame.draw.circle(screen, (255, 255, 255), (int(eye_x - 2), int(eye_y - 2)), 2)

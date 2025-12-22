@@ -2,6 +2,7 @@
 Frame preprocessing for improved hand detection in various lighting conditions.
 """
 
+# Third-party imports
 import cv2
 import numpy as np
 
@@ -46,8 +47,8 @@ class FramePreprocessor:
         gamma_key = round(gamma, 1)
         if gamma_key not in self.gamma_table_cache:
             inv_gamma = 1.0 / gamma
-            self.gamma_table_cache[gamma_key] = np.array(
-                [((i / 255.0) ** inv_gamma) * 255 for i in np.arange(0, 256)]
-            ).astype("uint8")
+            self.gamma_table_cache[gamma_key] = np.array([((i / 255.0) ** inv_gamma) * 255 for i in np.arange(0, 256)]).astype(
+                "uint8"
+            )
 
         return cv2.LUT(image, self.gamma_table_cache[gamma_key])
