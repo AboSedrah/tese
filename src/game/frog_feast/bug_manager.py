@@ -105,7 +105,7 @@ class BugManager:
         if add_boss:
             boss_x = formation_center_x
             boss_y = self.formation_top - 30
-            self.spawn_queue.insert(0, (BugType.MOTH, boss_x, boss_y))
+            self.spawn_queue.insert(0, (BugType.SPIDER, boss_x, boss_y))
 
         random.shuffle(self.spawn_queue)
 
@@ -185,6 +185,11 @@ class BugManager:
         bug = Bug(bug_type, formation_x, formation_y, self.screen_width, self.screen_height)
         bug.dive_chance *= self.base_dive_multiplier
 
+        # Scale spider boss health based on wave (1x at wave 5, 2x at wave 10, etc.)
+        if bug_type == BugType.SPIDER:
+            health_multiplier = self.current_wave // 5
+            bug.scale_health(health_multiplier)
+
         self.bugs.append(bug)
         self.wave_bugs_spawned += 1
 
@@ -221,13 +226,23 @@ class BugManager:
         return None
 
     def check_player_collision(self, player_hitbox: pygame.Rect) -> bool:
-        """Check if any diving bug hits the player"""
+        """Check if any diving bug or spider web hits the player"""
         for bug in self.bugs:
-            if bug.alive and bug.state == BugState.DIVING:
+            if not bug.alive:
+                continue
+
+            if bug.state == BugState.DIVING:
                 if player_hitbox.colliderect(bug.get_hitbox()):
                     bug.alive = False
                     bug.state = BugState.DEAD
                     return True
+
+            if bug.bug_type == BugType.SPIDER and bug.state == BugState.WEB_ATTACK:
+                web_hitbox = bug.get_web_hitbox()
+                if web_hitbox and player_hitbox.colliderect(web_hitbox):
+                    bug.web_hits_player()
+                    return True
+
         return False
 
     def get_active_bug_count(self) -> int:

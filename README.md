@@ -99,7 +99,7 @@ Navigate through a neon cyberpunk cityscape using only your blinks:
 A Galaga-inspired arcade game where you control a hungry frog catching bugs:
 - **Point-Controlled Movement:** Point with your index finger to move the frog left and right
 - **Auto-Firing Tongue:** The frog's tongue automatically shoots upward to catch bugs
-- **5 Bug Types:** Flies, Mosquitoes, Beetles, Wasps, and Moth bosses
+- **5 Bug Types:** Flies, Mosquitoes, Beetles, Wasps, and Spider bosses
 - **Wave System:** Face increasingly difficult Galaga-style bug formations
 - **Combo System:** Chain catches for bonus points
 - **Night Pond Atmosphere:** Moonlit setting with twinkling stars and fireflies

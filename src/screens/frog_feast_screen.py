@@ -66,7 +66,9 @@ class FrogFeastScreen(BaseScreen):
         # Wave state
         self.show_wave_announcement = False
         self.wave_announcement_timer = 0
-        self.wave_announcement_duration = 2.0
+        self.wave_announcement_duration = 2.5
+        self.health_restored_this_wave = False  # Track if health was restored
+        self.announced_wave_number = 0  # The wave number to display in announcement
 
         # Visual effects
         self.points_popups: List[PointsPopup] = []
@@ -76,6 +78,12 @@ class FrogFeastScreen(BaseScreen):
         # Debug mode
         self.debug_mode = False
 
+        # Debug console
+        self.console_active = False
+        self.console_input = ""
+        self.console_message = ""
+        self.console_message_time = 0
+
         # Performance tracking
         self.fps_counter = 0
         self.fps_timer = 0
@@ -84,9 +92,25 @@ class FrogFeastScreen(BaseScreen):
     def handle_event(self, event: pygame.event.Event) -> Optional[str]:
         """Handle pygame events"""
         if event.type == pygame.KEYDOWN:
+            # Handle console input when active
+            if self.console_active:
+                if event.key == pygame.K_RETURN:
+                    self._execute_console_command()
+                    self.console_input = ""
+                elif event.key == pygame.K_ESCAPE:
+                    self.console_active = False
+                    self.console_input = ""
+                elif event.key == pygame.K_BACKSPACE:
+                    self.console_input = self.console_input[:-1]
+                else:
+                    if event.unicode and len(self.console_input) < 30:
+                        self.console_input += event.unicode
+                return None
+
+            # Normal key handling
             if event.key == pygame.K_ESCAPE:
                 return GAME_STATE_MENU
-            elif event.key == pygame.K_p:
+            elif event.key == pygame.K_p or event.key == pygame.K_SPACE:
                 if not self.game_over:
                     self.paused = not self.paused
             elif event.key == pygame.K_r:
@@ -94,9 +118,67 @@ class FrogFeastScreen(BaseScreen):
                     self.reset_game()
             elif event.key == pygame.K_d:
                 self.debug_mode = not self.debug_mode
-                print(f"Debug mode: {self.debug_mode}")
+            elif event.key == pygame.K_SLASH and self.paused:
+                self.console_active = True
+                self.console_input = "/"
 
         return None
+
+    def _execute_console_command(self) -> None:
+        """Execute debug console command"""
+        command = self.console_input.strip().lower()
+
+        if command.startswith("/wave "):
+            try:
+                wave_num = int(command.split()[1])
+                if wave_num > 0:
+                    self._jump_to_wave(wave_num)
+                    self.console_message = f"Jumped to Wave {wave_num}"
+                else:
+                    self.console_message = "Wave number must be positive"
+            except Exception:
+                self.console_message = "Invalid wave number"
+
+        elif command == "/heal":
+            self.lives = 3
+            self.console_message = "Lives restored to 3"
+
+        elif command == "/kill":
+            killed = len(self.bug_manager.bugs)
+            self.bug_manager.bugs.clear()
+            self.bug_manager.spawn_queue.clear()
+            self.console_message = f"Killed {killed} bugs"
+
+        elif command.startswith("/lives "):
+            try:
+                lives_num = int(command.split()[1])
+                self.lives = max(1, lives_num)
+                self.console_message = f"Lives set to {self.lives}"
+            except Exception:
+                self.console_message = "Invalid lives number"
+
+        elif command.startswith("/score "):
+            try:
+                score_val = int(command.split()[1])
+                self.score = max(0, score_val)
+                self.console_message = f"Score set to {self.score}"
+            except Exception:
+                self.console_message = "Invalid score value"
+
+        else:
+            self.console_message = "Commands: /wave #, /heal, /kill, /lives #, /score #"
+
+        self.console_message_time = time.time()
+
+    def _jump_to_wave(self, wave_num: int) -> None:
+        """Jump directly to a specific wave"""
+        self.bug_manager.bugs.clear()
+        self.bug_manager.spawn_queue.clear()
+        self.bug_manager.current_wave = wave_num - 1
+        self.bug_manager.wave_complete = True
+        self.bug_manager.wave_transition_timer = 0.1
+        self.game_over = False
+        self.show_wave_announcement = False
 
     def update(self, dt: float, current_time: int) -> Optional[str]:
         """Update game state"""
@@ -150,8 +232,17 @@ class FrogFeastScreen(BaseScreen):
         self.bug_manager.update(dt, self.frog.x)
         self.renderer.update(dt)
 
-        # Handle wave announcements
-        if self.bug_manager.wave_complete and self.bug_manager.wave_transition_timer > 1.5:
+        if self.bug_manager.wave_complete and not self.show_wave_announcement:
+            completed_wave = self.bug_manager.current_wave
+            self.announced_wave_number = completed_wave + 1  # Show next wave number
+
+            # Check if we should restore health (every 5 waves completed)
+            if completed_wave > 0 and completed_wave % 5 == 0:
+                self.lives = 3
+                self.health_restored_this_wave = True
+            else:
+                self.health_restored_this_wave = False
+
             self.show_wave_announcement = True
             self.wave_announcement_timer = self.wave_announcement_duration
 
@@ -159,6 +250,7 @@ class FrogFeastScreen(BaseScreen):
             self.wave_announcement_timer -= dt
             if self.wave_announcement_timer <= 0:
                 self.show_wave_announcement = False
+                self.health_restored_this_wave = False
 
         # Update points popups
         self.points_popups = [p for p in self.points_popups if p.get_age() < 1.0]
@@ -186,10 +278,8 @@ class FrogFeastScreen(BaseScreen):
         # Frame is already flipped by camera_manager.read_frame()
         h, w = frame.shape[:2]
 
-        # Process with point tracker (only show preprocessing in debug mode)
         display_frame, processed_frame, results = self.point_tracker.process_frame(frame, show_preprocessing=self.debug_mode)
 
-        # Detect pointing
         hand_landmarks = None
         if results and results.multi_hand_landmarks:
             hand_landmarks = results.multi_hand_landmarks[0]
@@ -199,7 +289,6 @@ class FrogFeastScreen(BaseScreen):
         if hand_detected:
             self.normalized_x = normalized_x
 
-        # Store frame for camera display
         self._last_frame = display_frame
         self._last_hand_landmarks = hand_landmarks
 
@@ -271,11 +360,16 @@ class FrogFeastScreen(BaseScreen):
 
         # Draw wave announcement
         if self.show_wave_announcement:
-            self.renderer.draw_wave_announcement(self.bug_manager.current_wave)
+            self.renderer.draw_wave_announcement(self.announced_wave_number, self.health_restored_this_wave)
 
         # Draw pause screen
         if self.paused:
-            self.renderer.draw_pause_screen()
+            self.renderer.draw_pause_screen(
+                self.console_active,
+                self.console_input,
+                self.console_message,
+                self.console_message_time,
+            )
 
         # Draw game over
         if self.game_over:
@@ -324,11 +418,16 @@ class FrogFeastScreen(BaseScreen):
     def _draw_hitboxes(self, surface: pygame.Surface) -> None:
         """Draw hitboxes for debugging"""
         pink = (255, 105, 180)
+        cyan = (0, 255, 255)
 
         for bug in self.bug_manager.bugs:
             if bug.alive:
                 hitbox = bug.get_hitbox()
                 pygame.draw.rect(surface, pink, hitbox, 2)
+
+                web_hitbox = bug.get_web_hitbox()
+                if web_hitbox:
+                    pygame.draw.rect(surface, cyan, web_hitbox, 2)
 
         tongue_hitbox = self.tongue.get_hitbox()
         if tongue_hitbox:

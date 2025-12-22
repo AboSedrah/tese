@@ -6,6 +6,7 @@ Handles drawing the game background, effects, and visual elements.
 # Standard library imports
 import math
 import random
+import time
 from typing import Optional, Tuple
 
 # Third-party imports
@@ -182,7 +183,7 @@ class FrogFeastRenderer:
             pygame.draw.line(self.screen, (40, 80, 40), (base_x, base_y), (base_x + sway, stem_top), 3)
             pygame.draw.ellipse(self.screen, (80, 50, 30), (base_x + sway - 5, stem_top - 20, 10, 25))
 
-    def draw_wave_announcement(self, wave_number: int) -> None:
+    def draw_wave_announcement(self, wave_number: int, health_restored: bool = False) -> None:
         """Draw wave number announcement"""
         font = pygame.font.Font(None, 72)
         text = f"WAVE {wave_number}"
@@ -195,6 +196,13 @@ class FrogFeastRenderer:
         glow_surface.set_alpha(100)
         self.screen.blit(glow_surface, (text_rect.x - 10, text_rect.y - 10))
         self.screen.blit(text_surface, text_rect)
+
+        if health_restored:
+            font_small = pygame.font.Font(None, 36)
+            restore_text = "LIVES RESTORED!"
+            restore_surface = font_small.render(restore_text, True, (100, 255, 100))
+            restore_rect = restore_surface.get_rect(center=(self.screen_width // 2, self.screen_height // 2 + 20))
+            self.screen.blit(restore_surface, restore_rect)
 
     def draw_game_over(self, score: int, wave: int, bugs_caught: int, time_remaining: float = 5.0) -> None:
         """Draw game over screen"""
@@ -257,22 +265,92 @@ class FrogFeastRenderer:
         menu_rect = menu_text.get_rect(center=(self.screen_width // 2, y + 35))
         self.screen.blit(menu_text, menu_rect)
 
-    def draw_pause_screen(self) -> None:
-        """Draw pause overlay"""
+    def draw_pause_screen(
+        self,
+        console_active: bool = False,
+        console_input: str = "",
+        console_message: str = "",
+        console_message_time: float = 0,
+    ) -> None:
+        """Draw pause overlay with debug console"""
         overlay = pygame.Surface((self.screen_width, self.screen_height))
         overlay.fill((0, 0, 0))
-        overlay.set_alpha(150)
+        overlay.set_alpha(128)
         self.screen.blit(overlay, (0, 0))
 
-        font = pygame.font.Font(None, 72)
-        text = font.render("PAUSED", True, (255, 255, 255))
-        text_rect = text.get_rect(center=(self.screen_width // 2, self.screen_height // 2))
+        font_big = pygame.font.Font(None, 72)
+        font = pygame.font.Font(None, 36)
+        font_small = pygame.font.Font(None, 24)
+
+        # Accent color for UI elements
+        ui_accent = (100, 200, 255)
+
+        text = font_big.render("PAUSED", True, (255, 255, 255))
+        text_rect = text.get_rect(center=(self.screen_width // 2, self.screen_height // 2 - 100))
         self.screen.blit(text, text_rect)
 
-        font_small = pygame.font.Font(None, 36)
-        hint = font_small.render("Press P to resume or ESC for menu", True, (150, 150, 150))
-        hint_rect = hint.get_rect(center=(self.screen_width // 2, self.screen_height // 2 + 50))
-        self.screen.blit(hint, hint_rect)
+        # Controls list
+        controls = [
+            "P/SPACE - Resume",
+            "R - Restart",
+            "ESC - Menu",
+            "/ - Console (when paused)",
+            "D - Debug Mode",
+        ]
+
+        y_start = self.screen_height // 2 - 50
+        for i, control in enumerate(controls):
+            control_text = font.render(control, True, ui_accent)
+            control_rect = control_text.get_rect(center=(self.screen_width // 2, y_start + i * 40))
+            self.screen.blit(control_text, control_rect)
+
+        # Draw debug console if active
+        if console_active:
+            self._draw_debug_console(console_input, console_message, console_message_time, font, font_small, ui_accent)
+
+    def _draw_debug_console(
+        self,
+        console_input: str,
+        console_message: str,
+        console_message_time: float,
+        font: pygame.font.Font,
+        small_font: pygame.font.Font,
+        ui_accent: tuple,
+    ) -> None:
+        """Draw debug console interface"""
+        # Console background
+        console_y = self.screen_height - 200
+        console_bg = pygame.Surface((self.screen_width - 40, 150))
+        console_bg.set_alpha(200)
+        console_bg.fill((20, 20, 20))
+        self.screen.blit(console_bg, (20, console_y))
+
+        # Console border
+        pygame.draw.rect(self.screen, ui_accent, (20, console_y, self.screen_width - 40, 150), 2)
+
+        # Console title
+        title_text = font.render("DEBUG CONSOLE", True, ui_accent)
+        self.screen.blit(title_text, (30, console_y + 10))
+
+        # Input line
+        input_text = font.render(f"> {console_input}", True, (255, 255, 255))
+        self.screen.blit(input_text, (30, console_y + 50))
+
+        # Blinking cursor
+        if int(time.time() * 2) % 2:
+            cursor_x = 30 + font.size(f"> {console_input}")[0]
+            pygame.draw.line(self.screen, (255, 255, 255), (cursor_x, console_y + 50), (cursor_x, console_y + 70), 2)
+
+        # Console message with fade
+        if console_message and time.time() - console_message_time < 3.0:
+            fade_alpha = max(0, 255 - int((time.time() - console_message_time) * 85))
+            message_surface = small_font.render(console_message, True, (0, 255, 0))
+            message_surface.set_alpha(fade_alpha)
+            self.screen.blit(message_surface, (30, console_y + 90))
+
+        # Help text
+        help_text = small_font.render("Commands: /wave #, /heal, /kill, /lives #, /score #", True, (128, 128, 128))
+        self.screen.blit(help_text, (30, console_y + 120))
 
     def draw_combo(self, combo: int, x: int, y: int) -> None:
         """Draw combo indicator"""
