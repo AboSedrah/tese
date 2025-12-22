@@ -32,8 +32,6 @@ class PointTracker:
         self.hands = self.mp_hands.Hands(
             min_detection_confidence=0.3, min_tracking_confidence=0.3, max_num_hands=1, model_complexity=0
         )
-        self.mp_drawing = mp.solutions.drawing_utils
-        self.mp_drawing_styles = mp.solutions.drawing_styles
 
         # Problem zone: bottom 30% of frame
         self.problem_zone_y = frame_height * 0.70
@@ -188,31 +186,33 @@ class PointTracker:
         self.hand_detected = True
         return True, self.index_tip_pos, self.smoothed_x
 
-    def draw_hand_landmarks(self, image: np.ndarray, hand_landmarks, draw_crosshair: bool = True) -> np.ndarray:
-        """Draw hand landmarks on the image with crosshair on index finger."""
+    def draw_hand_landmarks(self, image: np.ndarray, hand_landmarks, draw_crosshair: bool = False) -> np.ndarray:
+        """Draw hand landmarks matching the shooting detection style."""
         if hand_landmarks is None:
             return image
 
         h, w = image.shape[:2]
+        white = (255, 255, 255)
+        red = (0, 0, 255)
+        green = (0, 255, 0)
 
-        self.mp_drawing.draw_landmarks(
-            image,
-            hand_landmarks,
-            self.mp_hands.HAND_CONNECTIONS,
-            self.mp_drawing_styles.get_default_hand_landmarks_style(),
-            self.mp_drawing_styles.get_default_hand_connections_style(),
-        )
+        # Draw connections in white
+        for connection in self.mp_hands.HAND_CONNECTIONS:
+            start_idx, end_idx = connection
+            start = hand_landmarks.landmark[start_idx]
+            end = hand_landmarks.landmark[end_idx]
+            start_point = (int(start.x * w), int(start.y * h))
+            end_point = (int(end.x * w), int(end.y * h))
+            cv2.line(image, start_point, end_point, white, 2)
 
-        if draw_crosshair:
-            index_tip = hand_landmarks.landmark[self.mp_hands.HandLandmark.INDEX_FINGER_TIP]
-            index_x = int(index_tip.x * w)
-            index_y = int(index_tip.y * h)
-
-            color = (0, 255, 0)
-            cv2.circle(image, (index_x, index_y), 15, color, 2)
-            cv2.circle(image, (index_x, index_y), 4, color, -1)
-            cv2.line(image, (index_x - 22, index_y), (index_x + 22, index_y), color, 2)
-            cv2.line(image, (index_x, index_y - 22), (index_x, index_y + 22), color, 2)
+        # Draw all landmarks - red for joints, green for index finger tip
+        index_tip_idx = self.mp_hands.HandLandmark.INDEX_FINGER_TIP
+        for idx, landmark in enumerate(hand_landmarks.landmark):
+            x = int(landmark.x * w)
+            y = int(landmark.y * h)
+            color = green if idx == index_tip_idx else red
+            radius = 15 if idx == index_tip_idx else 4
+            cv2.circle(image, (x, y), radius, color, -1)
 
         return image
 
@@ -229,17 +229,6 @@ class PointTracker:
 
         if hand_landmarks:
             self.draw_hand_landmarks(image, hand_landmarks)
-
-            index_tip = hand_landmarks.landmark[self.mp_hands.HandLandmark.INDEX_FINGER_TIP]
-            index_x = int(index_tip.x * w)
-            index_y = int(index_tip.y * h)
-
-            color = (0, 100, 255) if self.in_problem_zone else (0, 255, 0)
-
-            cv2.circle(image, (index_x, index_y), 15, color, 3)
-            cv2.circle(image, (index_x, index_y), 5, color, -1)
-            cv2.line(image, (index_x - 25, index_y), (index_x + 25, index_y), color, 2)
-            cv2.line(image, (index_x, index_y - 25), (index_x, index_y + 25), color, 2)
 
         if show_stats:
             debug_text = [
