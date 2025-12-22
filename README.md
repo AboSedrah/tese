@@ -10,11 +10,12 @@ A real-time hand gesture recognition game where you use your finger gun to shoot
 
 ## Features
 
-- **Four Game Modes:**
+- **Five Game Modes:**
   - **Target Practice** - Classic target shooting with score tracking
   - **Doomsday** - Battle waves of approaching enemies in a doom-style survival game
   - **Capybara Hunt** - Save adorable capybaras by popping their balloons in this Duck Hunt-inspired mode
   - **Blinky Bird** - Cyberpunk-themed blink-controlled Flappy Bird clone
+  - **Frog Feast** - Galaga-style bug-catching game controlled by pointing
 - **Real-time hand tracking** using MediaPipe with enhanced gesture detection
 - **Multi-mode detection system** that works even when pointing directly at the camera
 - **Interactive tutorial** showing how to play
@@ -94,6 +95,22 @@ Navigate through a neon cyberpunk cityscape using only your blinks:
 - **Recalibrate**: Press C to recalibrate blink detection
 - **Menu**: Press ESC to return to main menu
 
+#### Frog Feast
+A Galaga-inspired arcade game where you control a hungry frog catching bugs:
+- **Point-Controlled Movement:** Point with your index finger to move the frog left and right
+- **Auto-Firing Tongue:** The frog's tongue automatically shoots upward to catch bugs
+- **5 Bug Types:** Flies, Mosquitoes, Beetles, Wasps, and Moth bosses
+- **Wave System:** Face increasingly difficult Galaga-style bug formations
+- **Combo System:** Chain catches for bonus points
+- **Night Pond Atmosphere:** Moonlit setting with twinkling stars and fireflies
+
+**Controls:**
+- **Move**: Point with your index finger to move the frog horizontally
+- **Tongue**: Fires automatically with a 0.5s cooldown
+- **Pause**: Press P to pause the game
+- **Debug**: Press D to toggle hitbox visualization
+- **Menu**: Press ESC to return to main menu
+
 ## Installation
 
 ### Prerequisites
@@ -124,6 +141,7 @@ The game will start with a main menu where you can:
 - **DOOMSDAY** - Battle waves of enemies in survival mode
 - **CAPYBARA HUNT** - Save capybaras by popping their balloons
 - **BLINKY BIRD** - Navigate through cyberpunk cityscape with blinks
+- **FROG FEAST** - Catch bugs with your frog's tongue
 - **TARGET PRACTICE** - Classic target shooting game
 - **HOW TO PLAY** - View detailed instructions
 - **SETTINGS** - Configure camera and other options
@@ -201,7 +219,7 @@ Planned improvements to Blinky Bird include:
 
 Planned additions to ARCVDE:
 - ~~Capybara Hunt - like duck hunt but you shoot capybaras? or something around them~~ ✅ **DONE! Cabypara Hunt where you shoot balloons carrying capy's**
-- Galaga style game where you control the character with where you point
+- ~~Galaga style game where you control the character with where you point~~ ✅ **DONE! Frog Feast - catch bugs with a hungry frog**
 - PacMan or Snake style game where you control player with where you point ?
 - ~~Flappy Bird where you control the bird by clapping. Clappy Bird! 👏~~ ✅ **DONE! Blinky Bird uses blinks instead**
 - Angry Birds style game where you physically pinch and real back the bird to shoot it at a tower of blocks
@@ -251,5 +269,10 @@ Planned additions to ARCVDE:
 - **Background Music**: "Happy/melancholic synth + bells song | Adaptive layers pack" by 3xBlast
   - Source: https://opengameart.org/content/happymelancholic-synth-bells-song-adaptive-layers-pack
   - License: CC-BY 3.0
+
+#### Frog Feast Music
+- **Background Music**: "Apple Cider" by Zane Little Music
+  - Source: https://opengameart.org/content/apple-cider-juiced
+  - License: CC0 (Public Domain)
 
 ---

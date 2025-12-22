@@ -6,12 +6,12 @@ flake8==7.3.0
 isort==5.13.2
 
 # Security and vulnerability scanning
-bandit==1.8.6
-safety==3.6.0
+bandit==1.9.2
+safety==3.7.0
 pip-audit==2.9.0
 
 # Dependency management
-pip-tools==7.5.0
+pip-tools==7.5.2
 pip-licenses==4.5.1
 
 # Pre-commit hooks
