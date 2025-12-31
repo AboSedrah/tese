@@ -24,92 +24,42 @@ A real-time hand gesture recognition game where you use your finger gun to shoot
 
 ## How It Works
 
-Make a finger gun gesture (index finger extended, other fingers curled, thumb up) to aim, then flick your thumb down quickly to shoot. The enhanced shooting system now requires you to lift your thumb between shots for more realistic gunplay.
+ARCVDE uses three different control schemes depending on the game mode:
 
-Future: will have different games with different hand controls.
+**Point and Shoot** — Make a finger gun gesture (index finger extended, thumb up) to aim, then flick your thumb down to shoot. Used in the Main Menu, Target Practice, Doomsday, and Capybara Hunt.
+
+**Pointing** — Point with your index finger to control horizontal movement. Used in Frog Feast.
+
+**Blinking** — Blink to trigger actions. Used in Blinky Bird to flap.
 
 ### Game Modes
 
 #### Target Practice
-Classic shooting range experience where targets spawn randomly on screen. Test your accuracy and speed as you shoot down targets before they disappear.
+Classic shooting range experience. Aim with your finger gun and shoot targets before they disappear to test your accuracy and speed.
 
 ![Target Practice Demo](assets/demo_gifs/target-practice-gif-800.gif)
 
-**Controls:**
-- **Aim**: Make finger gun gesture and move your hand
-- **Shoot**: Flick your thumb down (requires thumb reset between shots)
-- **Pause**: Press P or SPACE
-- **Reset**: Press R to restart
-- **Menu**: Press ESC to return to main menu
-
 #### Doomsday
-Face waves of approaching enemies in an apocalyptic survival game:
-- **4 Enemy Types:** Zombies, Demons, Skulls, and Giants
-- **4 Themed Stages:** Urban Decay, Hellscape, Ghostly Void, and Apocalypse
-- **Special Effects:** Dynamic weather, particles, and stage-specific atmospheres
-- **Combo System:** Chain kills for bonus points
-- **Health System:** Survive enemy attacks and heal between waves
+Battle waves of zombies, demons, skulls, and giants across four themed stages—from urban decay to full apocalypse. Features a combo system, health management, and dynamic weather effects.
 
 ![Doomsday Demo](assets/demo_gifs/doomsday-gif-800-2.gif)
 
 ![Doomsday Demo](assets/demo_gifs/doomsday-gif-800-1.gif)
 
-**Controls:**
-- **Aim**: Make finger gun gesture and move your hand
-- **Shoot**: Flick your thumb down (requires thumb reset between shots)
-- **Pause**: Press P to pause and access debug console
-- **Menu**: Press ESC to return to main menu
-
 #### Capybara Hunt
-A wholesome twist on Duck Hunt where you save capybaras instead of hunting them:
-- **Balloon Rescue Mechanic:** Shoot balloons to safely drop capybaras to the ground
-- **Punishment System:** Lose points for accidentally shooting capybaras
-- **Progressive Difficulty:** More capybaras spawn as rounds advance
-- **Duck Hunt Rules:** 10 targets per round with increasing hit requirements
-- **Animated Sprites:** Capybaras walk around happily after being saved
+A wholesome, Duck Hunt-inspired mode where you must shoot balloons to save adorable capybaras. Careful - don't hit the capybaras! 
 
 ![Capybara Hunt Demo](assets/demo_gifs/capybara-hunt-800.gif)
 
-**Controls:**
-- **Aim**: Make finger gun gesture and move your hand
-- **Shoot**: Flick your thumb down to pop balloons (5 shots per wave)
-- **Objective**: Shoot balloons to save capybaras, avoid shooting capybaras directly
-- **Pause**: Press P to pause and access debug console
-- **Menu**: Press ESC to return to main menu
-
 #### Blinky Bird
-Navigate through a neon cyberpunk cityscape using only your blinks:
-- **Blink-Controlled Gameplay:** Blink to make your chrome cyber-bird flap through obstacles
-- **Cyberpunk Cityscape:** Fly through gaps between towering neon skyscrapers
-- **Adaptive Blink Detection:** Automatic calibration works with or without glasses
-- **Progressive Difficulty:** Skyscraper gaps narrow and move faster as your score increases
-- **Stunning Visuals:** Multi-layered cyberpunk city with animated neon lights and particle effects
+A Flappy Bird-inspired mode where you navigate a cyberpunk cityscape by controlling your bird using only your blinks. Adaptive blink detection works with or without glasses. 
 
 ![Blinky Bird Demo](assets/demo_gifs/blinky-bird-800.gif)
 
-**Controls:**
-- **Fly**: Blink to make your cyber-bird flap and gain altitude
-- **Navigate**: Fly through gaps between neon skyscrapers in the cyberpunk cityscape
-- **Pause**: Press P to pause the game
-- **Restart**: Press R to restart after game over, or blink to restart
-- **Recalibrate**: Press C to recalibrate blink detection
-- **Menu**: Press ESC to return to main menu
-
 #### Frog Feast
-A Galaga-inspired arcade game where you control a hungry frog catching bugs:
-- **Point-Controlled Movement:** Point with your index finger to move the frog left and right
-- **Auto-Firing Tongue:** The frog's tongue automatically shoots upward to catch bugs
-- **5 Bug Types:** Flies, Mosquitoes, Beetles, Wasps, and Spider bosses
-- **Wave System:** Face increasingly difficult Galaga-style bug formations
-- **Combo System:** Chain catches for bonus points
-- **Night Pond Atmosphere:** Moonlit setting with twinkling stars and fireflies
+Galaga-inspired bug catching! Point to move your frog across a moonlit pond while its tongue auto-fires at flies, mosquitoes, beetles, wasps, and the spider boss.
 
-**Controls:**
-- **Move**: Point with your index finger to move the frog horizontally
-- **Tongue**: Fires automatically with a 0.5s cooldown
-- **Pause**: Press P to pause the game
-- **Debug**: Press D to toggle hitbox visualization
-- **Menu**: Press ESC to return to main menu
+![Frog Feast Demo](assets/demo_gifs/frog-feast-800.gif)
 
 ## Installation
 
@@ -138,11 +88,11 @@ python main.py
 ```
 
 The game will start with a main menu where you can:
+- **TARGET PRACTICE** - Classic target shooting game
 - **DOOMSDAY** - Battle waves of enemies in survival mode
 - **CAPYBARA HUNT** - Save capybaras by popping their balloons
 - **BLINKY BIRD** - Navigate through cyberpunk cityscape with blinks
 - **FROG FEAST** - Catch bugs with your frog's tongue
-- **TARGET PRACTICE** - Classic target shooting game
 - **HOW TO PLAY** - View detailed instructions
 - **SETTINGS** - Configure camera and other options
 - **QUIT** - Exit the game
@@ -158,13 +108,6 @@ The game will start with a main menu where you can:
 - Test different cameras before applying
 - Automatic detection of available cameras
 - Live preview of selected camera
-
-### Game Configuration
-All game constants can be modified in `src/utils/constants.py`:
-- Screen resolution
-- Target spawn rates
-- Hand tracking thresholds
-- UI colors and styling
 
 ## Tips for Best Results
 
