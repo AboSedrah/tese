@@ -12,7 +12,9 @@ from typing import Optional, Tuple
 import pygame
 
 # Local application imports
+# Local application imports
 from game.doomsday.ui_manager import DoomsdayUI
+from utils.visual_effects import VisualEffects
 from utils.constants import (
     BLACK,
     CAMERA_HEIGHT,
@@ -43,6 +45,9 @@ class DoomsdayRenderer:
 
         # Initialize UI manager
         self.ui_manager = DoomsdayUI(screen)
+
+        # Initialize visual effects
+        self.visual_effects = VisualEffects()
 
     def draw_main_game(
         self,
@@ -120,6 +125,9 @@ class DoomsdayRenderer:
 
         # Draw UI
         self._draw_ui(draw_surface, stage_manager, enemy_manager, player_health, max_health, score, current_fps, debug_mode)
+        
+        # Apply CRT effect
+        self.visual_effects.draw_crt_effect(draw_surface)
 
         # Blit everything with shake
         self.screen.blit(draw_surface, (shake_offset_x, shake_offset_y))

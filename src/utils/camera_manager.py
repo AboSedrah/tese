@@ -27,19 +27,24 @@ class CameraManager:
         self.available_cameras = []
 
         # Test up to 10 camera indices
-        for i in range(10):
+        # Test up to 5 camera indices (reduced from 10 to save time)
+        print("Scanning for cameras...")
+        for i in range(5):
             cap = cv2.VideoCapture(i)
             if cap.isOpened():
-                ret, _ = cap.read()
-                if ret:
-                    self.available_cameras.append(i)
+                # We used to read a frame here, but some cameras are slow to start
+                # and fail the first read. Just checking isOpened() is safer.
+                self.available_cameras.append(i)
+                print(f"  - Found camera at index {i}")
                 cap.release()
             else:
                 # If we can't open the camera, we've likely reached the end
-                if i > 2:  # Allow for some gaps in low indices
-                    break
+                pass
+        
+        print(f"Scan complete. Found: {self.available_cameras}")
 
         if not self.available_cameras:
+            print("No cameras found during scan! Defaulting to index 0 fallback.")
             self.available_cameras = [0]  # Fallback
 
     def get_available_cameras(self) -> List[int]:

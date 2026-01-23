@@ -995,10 +995,10 @@ class EnemyManager:
                         self.current_combo += 1
                         self.combo_timer = self.max_combo_time
 
-                        # Calculate score with combo multiplier
+                        # Calculate score with combo multiplier (simplified)
                         base_score = enemy.score_value
-                        combo_bonus = min(self.current_combo - 1, 10) * 10  # -1 because we just incremented
-                        return base_score + combo_bonus, True
+                        # Screen class handles actual score calculation now to sync with UI
+                        return base_score, True
                     return 10, False  # Hit but not killed
 
         return 0, False

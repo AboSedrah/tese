@@ -59,6 +59,11 @@ SHOOT_VELOCITY_THRESHOLD = 0.1
 SHOOT_DISTANCE_THRESHOLD = 0.1
 COOLDOWN_DURATION = 0.1  # Reduced - now using thumb reset mechanism instead
 
+# Neon/Vaporwave Palette Extensions
+NEON_BLUE = (0, 255, 255)
+NEON_PINK = (255, 0, 255)
+NEON_GREEN = (0, 255, 0)
+
 # Game states
 GAME_STATE_LOADING = "loading"
 GAME_STATE_MENU = "menu"
@@ -67,6 +72,7 @@ GAME_STATE_DOOMSDAY = "doomsday"
 GAME_STATE_CAPYBARA_HUNT = "capybara_hunt"
 GAME_STATE_BLINKY_BIRD = "blinky_bird"
 GAME_STATE_FROG_FEAST = "frog_feast"
+GAME_STATE_NEON_RACER = "neon_racer" # New mode
 GAME_STATE_SETTINGS = "settings"
 GAME_STATE_INSTRUCTIONS = "instructions"
 GAME_STATE_CREDITS = "credits"

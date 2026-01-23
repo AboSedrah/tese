@@ -42,11 +42,15 @@ class LoadingScreen:
         self.loading_dots = 0
         self.spin_angle = 0
 
+        self.target_progress = 90
+        self.loading_speed = 30  # Units per second
+
         self.phase = "fade_in"  # fade_in -> logo_grow -> loading -> complete
         self.phase_start_time = 0
 
         # External loading status
         self.external_loading_complete = False
+        self.error_message = None
 
         # Create font
         self.font = pygame.font.Font(None, 36)
@@ -80,18 +84,19 @@ class LoadingScreen:
                 self.logo_scale = 1.0
 
         elif self.phase == "loading":
-            loading_time = self.animation_time - self.phase_start_time
+            # Update progress smoothly toward target
+            if self.external_loading_complete:
+                self.target_progress = 100
+                self.loading_speed = 100  # Faster finish
+            
+            if self.progress < self.target_progress:
+                self.progress += self.loading_speed * dt
+                if self.progress > self.target_progress:
+                    self.progress = self.target_progress
 
-            # Progress based on actual loading status
-            if not self.external_loading_complete:
-                # Show progress while loading (up to 90%)
-                base_progress = min(90, (loading_time / 3.0) * 90)
-                self.progress = base_progress
-            else:
-                self.progress = min(100, 90 + (loading_time - 3.0) * 100)
-                if self.progress >= 100:
-                    self.phase = "complete"
-                    self.phase_start_time = self.animation_time
+            if self.progress >= 100:
+                self.phase = "complete"
+                self.phase_start_time = self.animation_time
 
         elif self.phase == "complete":
             complete_time = self.animation_time - self.phase_start_time
@@ -116,6 +121,10 @@ class LoadingScreen:
     def set_loading_complete(self, complete: bool):
         """Set external loading completion status"""
         self.external_loading_complete = complete
+
+    def set_error(self, message: str):
+        """Display an error message on the loading screen"""
+        self.error_message = message
 
     def _update_particles(self, dt: float):
         """Update particle positions and remove expired ones"""
@@ -210,7 +219,9 @@ class LoadingScreen:
     def _draw_loading_elements(self):
         """Draw loading progress bar and text"""
         dots = "." * self.loading_dots
-        if not self.external_loading_complete:
+        if self.error_message:
+            loading_text = self.small_font.render(f"Error: {self.error_message}", True, (255, 100, 100))
+        elif not self.external_loading_complete:
             if self.progress < 30:
                 loading_text = self.font.render(f"Initializing camera{dots}", True, WHITE)
             elif self.progress < 70:

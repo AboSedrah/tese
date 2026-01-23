@@ -19,6 +19,7 @@ from screens.frog_feast_screen import FrogFeastScreen
 from screens.instructions_screen import InstructionsScreen
 from screens.loading_screen import LoadingScreen
 from screens.menu_screen import MenuScreen
+from screens.neon_racer_screen import NeonRacerScreen
 from screens.settings_screen import SettingsScreen
 from screens.target_practice_screen import TargetPracticeScreen
 from utils.camera_manager import CameraManager
@@ -33,6 +34,7 @@ from utils.constants import (
     GAME_STATE_INSTRUCTIONS,
     GAME_STATE_LOADING,
     GAME_STATE_MENU,
+    GAME_STATE_NEON_RACER,
     GAME_STATE_PLAYING,
     GAME_STATE_SETTINGS,
     SCREEN_HEIGHT,
@@ -119,6 +121,8 @@ class GameManager:
             print("Instructions screen initialized")
             self.screens[GAME_STATE_CREDITS] = CreditsScreen(self.screen, self.camera_manager)
             print("Credits screen initialized")
+            self.screens[GAME_STATE_NEON_RACER] = NeonRacerScreen(self.screen, self.camera_manager)
+            print("Neon Racer screen initialized")
 
             self.loading_complete = True
             print("Loading complete!")
@@ -129,7 +133,13 @@ class GameManager:
             print(f"Error during initialization: {e}")
             print("Full traceback:")
             traceback.print_exc()
-            self.loading_complete = True  # Mark as complete even if failed to prevent infinite loop
+            
+            # Show error on loading screen
+            loading_screen = self.screens.get(GAME_STATE_LOADING)
+            if loading_screen and hasattr(loading_screen, "set_error"):
+                loading_screen.set_error(str(e))
+                
+            # Do NOT mark as complete so we stay on loading screen showing the error
 
     def handle_events(self) -> None:
         """Handle pygame events"""
@@ -231,6 +241,10 @@ class GameManager:
                 frog_feast_screen = self.screens[GAME_STATE_FROG_FEAST]
                 if hasattr(frog_feast_screen, "reset_game"):
                     frog_feast_screen.reset_game()
+            elif new_state == GAME_STATE_NEON_RACER:
+                neon_screen = self.screens[GAME_STATE_NEON_RACER]
+                if hasattr(neon_screen, "reset_game"):
+                    neon_screen.reset_game()
         else:
             print(f"Unknown state: {new_state}")
 

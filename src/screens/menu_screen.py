@@ -32,6 +32,7 @@ from utils.constants import (
     GAME_STATE_DOOMSDAY,
     GAME_STATE_FROG_FEAST,
     GAME_STATE_INSTRUCTIONS,
+    GAME_STATE_NEON_RACER,
     GAME_STATE_PLAYING,
     GAME_STATE_SETTINGS,
     GRAY,
@@ -119,6 +120,15 @@ class MenuScreen(BaseScreen):
             self.button_font,
         )
 
+        self.neon_racer_button = Button(
+            center_x,
+            start_y + 5 * (button_height + button_spacing),
+            button_width,
+            button_height,
+            "NEON RACER",
+            self.button_font,
+        )
+
         self.play_button = Button(
             center_x,
             start_y + button_height + button_spacing,
@@ -130,7 +140,7 @@ class MenuScreen(BaseScreen):
 
         self.instructions_button = Button(
             center_x,
-            start_y + 5 * (button_height + button_spacing),
+            start_y + 6 * (button_height + button_spacing),
             button_width,
             button_height,
             "HOW TO PLAY",
@@ -138,11 +148,11 @@ class MenuScreen(BaseScreen):
         )
 
         self.settings_button = Button(
-            center_x, start_y + 6 * (button_height + button_spacing), button_width, button_height, "SETTINGS", self.button_font
+            center_x, start_y + 7 * (button_height + button_spacing), button_width, button_height, "SETTINGS", self.button_font
         )
 
         self.quit_button = Button(
-            center_x, start_y + 7 * (button_height + button_spacing), button_width, button_height, "QUIT", self.button_font
+            center_x, start_y + 8 * (button_height + button_spacing), button_width, button_height, "QUIT", self.button_font
         )
 
         self.buttons = [
@@ -151,6 +161,7 @@ class MenuScreen(BaseScreen):
             self.capybara_button,
             self.blinky_bird_button,
             self.frog_feast_button,
+            self.neon_racer_button,
             self.instructions_button,
             self.settings_button,
             self.quit_button,
@@ -210,6 +221,8 @@ class MenuScreen(BaseScreen):
             result = GAME_STATE_BLINKY_BIRD
         elif button == self.frog_feast_button:
             result = GAME_STATE_FROG_FEAST
+        elif button == self.neon_racer_button:
+            result = GAME_STATE_NEON_RACER
         elif button == self.settings_button:
             result = GAME_STATE_SETTINGS
         elif button == self.instructions_button:
@@ -364,11 +377,12 @@ class MenuScreen(BaseScreen):
             self.capybara_button,
             self.blinky_bird_button,
             self.frog_feast_button,
+            self.neon_racer_button,
         ]:
             if button.finger_aimed:
                 hovering_game_button = True
-                if button == self.capybara_button:
-                    hovering_capybara = True
+                if button == self.capybara_button or button == self.neon_racer_button:
+                    hovering_capybara = True # Passionate about neon racing too!
                 break
 
         # Pond buddy reacts to hovering

@@ -141,8 +141,16 @@ class DoomsdayScreen(BaseScreen):
 
         # Update enemy manager
         damage, enemies_killed = self.enemy_manager.update(dt, current_time)
+        
+        # Update combo timer
+        if self.enemy_manager.current_combo > 0:
+            self.enemy_manager.combo_timer -= dt
+            if self.enemy_manager.combo_timer <= 0:
+                self.enemy_manager.current_combo = 0
+                
         if damage > 0:
             self.player_health -= damage
+            self.enemy_manager.current_combo = 0  # Reset combo on damage
             self.damage_flash_time = 0.3
             if self.player_health <= 0:
                 self.game_over = True
@@ -185,13 +193,22 @@ class DoomsdayScreen(BaseScreen):
         # Check for enemy hits
         score_gained, enemy_killed = self.enemy_manager.check_hit(crosshair_pos[0], crosshair_pos[1], damage=25)
         if score_gained > 0:
-            self.score += score_gained
+            # Apply combo multiplier
+            multiplier = 1.0 + (self.enemy_manager.current_combo * 0.1)
+            final_score = int(score_gained * multiplier)
+            self.score += final_score
+            
             if enemy_killed:
                 self.sound_manager.play("enemy_death")
+                # Increment combo on kill
+                self.enemy_manager.current_combo += 1
+                self.enemy_manager.combo_timer = 2.0  # 2 seconds to keep combo
             else:
                 self.sound_manager.play("hit")
         else:
             self.sound_manager.play("shoot")
+            # Reset combo on miss? Optional. Let's make it forgiving for now.
+            # self.enemy_manager.current_combo = 0
 
     def reset_game(self) -> None:
         """Reset the game to initial state"""
